@@ -69,8 +69,6 @@
     .lab-parts { list-style: none; margin: 0; padding: 0; }
     .lab-parts li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; margin-bottom: 14px; font-size: .94rem; line-height: 1.55; }
     .lab-parts .lab-pin { position: static; transform: none; box-shadow: none; }
-    .lab-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 24px; }
-    .lab-maps img { aspect-ratio: 383 / 461; object-fit: cover; }
     @media (max-width: 575px) { .lab { padding-top: 90px; } }
     @media (max-width: 850px) {
       .lab-two, .lab-anim, .lab-trans { grid-template-columns: minmax(0, 1fr); }
@@ -193,12 +191,6 @@
             <label class="lab-trans-slider">Time <input type="range" id="trans-t" min="0" max="89" step="1" value="0"></label>
             <span>Click the image to compare other points.</span>
           </div>
-        </div>
-
-        <h2>What the bench recovers</h2>
-        <div class="lab-maps">
-          <figure><img src="assets/img/lab/depth.png" loading="lazy" alt="Depth map of the mannequin head"><figcaption><strong>Depth</strong>, from when the photons arrive. Blue is closer and red is farther.</figcaption></figure>
-          <figure><img src="assets/img/lab/reflectivity.jpg" loading="lazy" alt="Reflectivity image of the mannequin head"><figcaption><strong>Reflectivity</strong>, from how many photons arrive. Brightened for display.</figcaption></figure>
         </div>
       </div>
     </section>
