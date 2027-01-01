@@ -23,9 +23,10 @@
   (function () {
     var bench = document.getElementById('pulse-canvas'), hist = document.getElementById('hist-canvas');
     if (!bench) return;
-    var WINDOW = 25, BINS = 125, C = 0.299792458;      // 40 MHz period in ns; m/ns
+    var WINDOW = 25, BINS = 84, C = 0.299792458;      // 40 MHz period in ns; m/ns
     var dist = document.getElementById('dist'), amb = document.getElementById('amb');
     var playBtn = document.getElementById('pulse-play'), status = document.getElementById('pulse-status');
+    var bench3d = null;
     var counts, pulses, detected, t, playing = !reduced, visible = false, last = 0, shot, hold;
     // The first slow pulses are scripted so every outcome is seen once.
     var SCRIPT = ['signal', 'none', 'background', 'signal'];
@@ -97,6 +98,11 @@
     }
 
     function drawBench() {
+      if (bench3d) {
+        bench3d.render({ t: t, tof: tof(), dist: +dist.value, amb: +amb.value, kind: shot.kind, time: shot.time, done: shot.done, hold: hold > 0,
+          clock: hold > 0 ? tof() : shot.done && shot.kind !== 'none' ? shot.time : Math.min(t, WINDOW) }, performance.now());
+        return;
+      }
       var f = fit(bench), c = f.c, w = f.w, small = w < 560;
       var bw = small ? 84 : 122, bh = 46, x0 = small ? 8 : 20;
       var yL = 40, yS = 128, yT = 224;
@@ -157,25 +163,35 @@
     }
 
     function drawHist() {
-      var f = fit(hist), c = f.c, L = 40, R = f.w - 12, T0 = 34, B = f.h - 38, W = R - L, H = B - T0;
-      var mx = Math.max(4, Math.max.apply(null, counts) * 1.12), T = tof(), bw = W / BINS;
-      c.font = '11px ' + FONT; c.textAlign = 'center'; c.fillStyle = '#aab4bf'; c.strokeStyle = '#3b444e'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(L, T0); c.lineTo(L, B); c.lineTo(R, B); c.stroke();
-      for (var k = 0; k <= 25; k += 5) c.fillText(k, L + k / WINDOW * W, B + 15);
-      c.fillText('Arrival time (ns)', L + W / 2, B + 31);
-      c.textAlign = 'right'; c.fillText(Math.round(mx), L - 6, T0 + 9); c.fillText('0', L - 6, B);
-      c.save(); c.translate(12, T0 + H / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillText('Photon count', 0, 0); c.restore();
-      var px = L + T / WINDOW * W;
-      c.strokeStyle = 'rgba(232,236,240,.45)'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(px, T0); c.lineTo(px, B); c.stroke(); c.setLineDash([]);
-      c.textAlign = px > L + W * 0.6 ? 'right' : 'left'; c.fillStyle = INK;
-      c.fillText('echo at 2d/c = ' + T.toFixed(1) + ' ns', px + (c.textAlign === 'left' ? 6 : -6), T0 - 8);
-      c.fillStyle = AMBER;
-      for (var i = 0; i < BINS; i++) if (counts[i]) {
-        var hh = counts[i] / mx * H; c.fillRect(L + i * bw, B - hh, Math.max(1, bw - 0.6), hh);
+      var f = fit(hist), c = f.c, DX = 30, DY = 20, L = 42, R = f.w - 12 - DX, T0 = 36 + DY, B = f.h - 42, W = R - L, H = B - T0;
+      var mx = Math.max(4, Math.max.apply(null, counts) * 1.08), T = tof(), bw = W / BINS;
+      function quad(col, p) { c.fillStyle = col; c.beginPath(); c.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.closePath(); c.fill(); }
+      // room: back wall, side wall, floor
+      var g = c.createLinearGradient(0, T0 - DY, 0, B); g.addColorStop(0, '#20262c'); g.addColorStop(1, '#2b333b');
+      quad(g, [L + DX, T0 - DY, R + DX, T0 - DY, R + DX, B - DY, L + DX, B - DY]);
+      quad('#1f252b', [L, T0, L + DX, T0 - DY, L + DX, B - DY, L, B]);
+      quad('#39424c', [L, B, L + DX, B - DY, R + DX, B - DY, R, B]);
+      c.strokeStyle = 'rgba(255,255,255,.09)'; c.lineWidth = 1;
+      for (var q = 1; q <= 4; q++) { var gy = B - q / 4 * H; c.beginPath(); c.moveTo(L, gy); c.lineTo(L + DX, gy - DY); c.lineTo(R + DX, gy - DY); c.stroke(); }
+      c.font = '11px ' + FONT; c.textAlign = 'center';
+      for (var k = 0; k <= 25; k += 5) {
+        var tx = L + k / WINDOW * W; c.beginPath(); c.moveTo(tx, B); c.lineTo(tx + DX, B - DY); c.stroke();
+        c.fillStyle = '#aab4bf'; c.fillText(k, tx, B + 15);
       }
-      if (!fast() && shot.done && shot.kind !== 'none') {
-        c.strokeStyle = '#fff'; c.lineWidth = 1.5; var b = Math.floor(shot.time / WINDOW * BINS);
-        c.strokeRect(L + b * bw - 2, B - counts[b] / mx * H - 2, bw + 4, counts[b] / mx * H + 2);
+      c.fillText('Arrival time (ns)', L + W / 2, B + 32);
+      c.textAlign = 'right'; c.fillText(Math.round(mx), L - 6, T0 + 6); c.fillText('0', L - 6, B);
+      c.save(); c.translate(12, T0 + H / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillText('Photon count', 0, 0); c.restore();
+      // expected echo time, drawn in the plane of the bars
+      var px = L + T / WINDOW * W + DX * 0.4, right = px > L + W * 0.65;
+      c.strokeStyle = 'rgba(232,236,240,.5)'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(px, T0 - DY); c.lineTo(px, B - DY * 0.4); c.stroke(); c.setLineDash([]);
+      c.textAlign = right ? 'right' : 'left'; c.fillStyle = INK; c.fillText('echo at 2d/c = ' + T.toFixed(1) + ' ns', px + (right ? 4 : -4), T0 - DY - 9);
+      // solid bars: side, top, front; drawn left to right so nearer faces cover farther ones
+      var sx = DX * 0.2, sy = DY * 0.2, dx = DX * 0.45, dy = DY * 0.45, now = !fast() && shot.done && shot.kind !== 'none' ? Math.floor(shot.time / WINDOW * BINS) : -1;
+      for (var i = 0; i < BINS; i++) if (counts[i]) {
+        var hh = counts[i] / mx * H, x = L + i * bw + sx, x2 = x + Math.max(1, bw - 0.7), y = B - sy, yt = y - hh;
+        quad(i === now ? '#c9ccd0' : '#9a6a0c', [x2, y, x2 + dx, y - dy, x2 + dx, yt - dy, x2, yt]);
+        quad(i === now ? '#ffffff' : '#ffdb8c', [x, yt, x + dx, yt - dy, x2 + dx, yt - dy, x2, yt]);
+        quad(i === now ? '#fff3d6' : AMBER, [x, y, x2, y, x2, yt, x, yt]);
       }
       document.getElementById('n-pulses').textContent = pulses.toLocaleString('en-US');
       document.getElementById('n-photons').textContent = detected.toLocaleString('en-US');
@@ -209,8 +225,17 @@
     window.addEventListener('resize', draw);
     reset();
     if (reduced) { while (pulses < 6000) { var k = pulses < 4 ? SCRIPT[pulses] : randomKind(); record(k, draw1(k)); } }
-    label(); draw(); whenVisible(bench, function (v) { visible = v; if (v) draw(); });
+    label(); draw(); whenVisible(bench.parentNode, function (v) { visible = v; if (v) draw(); });
     requestAnimationFrame(loop);
+
+    // Swap the flat drawing for the 3D scene. If WebGL is missing, the flat drawing stays.
+    var host = document.getElementById('bench-3d');
+    import('./sp-lidar-bench3d.js').then(function (m) {
+      return m.createBench(host, { still: reduced, onChange: function () { if (!playing) drawBench(); } });
+    }).then(function (b) {
+      bench3d = b; bench.style.display = 'none'; host.style.display = 'block';
+      document.getElementById('drag-hint').hidden = false; draw();
+    }).catch(function (e) { if (window.console) console.info('3D view unavailable, using the 2D drawing.', e); });
   })();
 
   /* ---------- 2. Recorded transient ---------- */

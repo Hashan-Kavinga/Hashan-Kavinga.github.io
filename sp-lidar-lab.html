@@ -39,8 +39,14 @@
     .lab-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
     .lab-panel { background: #191c1f; border-radius: 5px; padding: 16px; color: #e8ecf0; }
     .lab-panel canvas { display: block; width: 100%; }
-    .lab-anim { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
-    #pulse-canvas, #hist-canvas { height: 290px; }
+    .lab-anim { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+    #pulse-canvas { height: 290px; }
+    #hist-canvas { height: 380px; }
+    #bench-3d { display: none; position: relative; height: 380px; overflow: hidden; border-radius: 4px; background: radial-gradient(ellipse at 50% 35%, #39424d, #14171a 78%); }
+    #bench-3d canvas { cursor: grab; touch-action: pan-y; }
+    #bench-3d canvas:active { cursor: grabbing; }
+    .lab-labels { position: absolute; inset: 0; pointer-events: none; }
+    .lab-labels span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: #fff; background: rgba(20,23,26,.72); padding: 2px 7px; border-radius: 3px; }
     .lab-status { min-height: 1.7em; margin: 10px 0 12px; max-width: none !important; font-weight: 600; }
     .lab-controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-size: 13px; }
     .lab-controls button { background: transparent; border: 1px solid #66717d; color: #fff; border-radius: 3px; padding: 6px 16px; font-weight: 600; min-width: 76px; }
@@ -66,6 +72,9 @@
       .lab-two, .lab-anim, .lab-trans { grid-template-columns: minmax(0, 1fr); }
       #trans-canvas { max-width: 300px; margin: auto; }
       #trans-plot { height: 240px; }
+      #bench-3d { height: 320px; }
+      #hist-canvas { height: 280px; }
+      .lab-labels span { font-size: 9.5px; padding: 1px 4px; }
       .lab-counts { margin-left: 0; }
     }
   </style>
@@ -136,7 +145,7 @@
         <p>At each pixel the laser fires many times. Most pulses return no detected photon, so the system repeats the measurement and counts arrival times until a peak appears.</p>
         <div class="lab-panel">
           <div class="lab-anim">
-            <canvas id="pulse-canvas" role="img" aria-label="Animation: a laser pulse travels to the target and a photon returns to the detector"></canvas>
+            <div class="lab-scene"><div id="bench-3d" role="img" aria-label="3D animation: a laser pulse travels from the laser to the mannequin head and a photon returns to the detector"></div><canvas id="pulse-canvas" role="img" aria-label="Animation: a laser pulse travels to the target and a photon returns to the detector"></canvas></div>
             <canvas id="hist-canvas" role="img" aria-label="Animation: photon arrival times build up into a histogram with a peak at the echo time"></canvas>
           </div>
           <p class="lab-status" id="pulse-status"></p>
@@ -148,7 +157,7 @@
             <span class="lab-counts">Pulses: <span id="n-pulses">0</span> &nbsp; Photons: <span id="n-photons">0</span></span>
           </div>
         </div>
-        <p class="mt-2" style="font-size:.87rem;color:#333">This is a simplified simulation, not recorded data. Light is slowed by more than a billion times, and the echo is drawn wider than in the real system.</p>
+        <p class="mt-2" style="font-size:.87rem;color:#333">This is a simplified simulation, not recorded data. Light is slowed by more than a billion times, and the echo is drawn wider than in the real system.<span id="drag-hint" hidden> Drag the scene to rotate it. The face is shaped from the bench's own recorded data.</span></p>
 
         <h2>Light crossing a face</h2>
         <p>This one is recorded data from the bench. Lining up the histograms of every pixel shows the light pulse sweeping over the mannequin: first the nose, then the cheeks and ears, and finally the wall behind.</p>
