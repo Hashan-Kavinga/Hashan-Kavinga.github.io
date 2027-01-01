@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Single-Photon LiDAR Lab Bench | H.M.H.K. Weerasooriya</title>
+  <meta content="A scanning single-photon LiDAR built at Purdue: photos, video, a recorded transient, and an animation of how the histogram is built." name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.webp" rel="icon">
+  <link href="assets/img/favicon.webp" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Satisfy" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    .lab { padding: 22px 0 54px; color: #000; }
+    .lab h1 { font-size: 30px; font-weight: 700; margin: 0 0 10px; color: #000; }
+    .lab h2 { font-size: 21px; font-weight: 700; margin: 46px 0 8px; color: #000; }
+    .lab p { max-width: 74ch; font-size: .96rem; line-height: 1.68; }
+    .lab .project-links { margin-top: 14px; }
+    .lab .project-links a { margin: 0 6px 6px 0; }
+    .lab video, .lab figure img { display: block; width: 100%; height: auto; border-radius: 5px; background: #14181c; }
+    .lab figure { margin: 0; }
+    .lab figcaption { font-size: .87rem; line-height: 1.55; margin-top: 8px; color: #333; }
+    .lab-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .lab-panel { background: #191c1f; border-radius: 5px; padding: 16px; color: #e8ecf0; }
+    .lab-panel canvas { display: block; width: 100%; }
+    .lab-anim { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+    #pulse-canvas, #hist-canvas { height: 290px; }
+    .lab-status { min-height: 1.7em; margin: 10px 0 12px; max-width: none !important; font-weight: 600; }
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-size: 13px; }
+    .lab-controls button { background: transparent; border: 1px solid #66717d; color: #fff; border-radius: 3px; padding: 6px 16px; font-weight: 600; min-width: 76px; }
+    .lab-controls button:hover { background: #fff; color: #191c1f; }
+    .lab-controls label { margin: 0; display: flex; align-items: center; gap: 8px; }
+    .lab-controls input[type=range] { width: 130px; accent-color: #ffb727; }
+    .lab-controls output { min-width: 42px; font-variant-numeric: tabular-nums; }
+    .lab-counts { margin-left: auto; font-variant-numeric: tabular-nums; }
+    .lab-trans { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; }
+    #trans-canvas { aspect-ratio: 208 / 250; cursor: crosshair; }
+    #trans-plot { height: 100%; min-height: 260px; }
+    .lab-trans-slider { flex: 1; min-width: 160px; }
+    .lab-controls .lab-trans-slider input { width: 100%; }
+    .lab-photo { position: relative; }
+    .lab-pin { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; background: #ffb727; color: #191c1f; font: 700 13px/26px "Open Sans", sans-serif; text-align: center; box-shadow: 0 0 0 2px #191c1f; }
+    .lab-parts { list-style: none; margin: 0; padding: 0; }
+    .lab-parts li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; margin-bottom: 14px; font-size: .94rem; line-height: 1.55; }
+    .lab-parts .lab-pin { position: static; transform: none; box-shadow: none; }
+    .lab-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 24px; }
+    .lab-maps img { aspect-ratio: 383 / 461; object-fit: cover; }
+    @media (max-width: 850px) {
+      .lab-two, .lab-anim, .lab-trans { grid-template-columns: minmax(0, 1fr); }
+      #trans-canvas { max-width: 300px; margin: auto; }
+      #trans-plot { height: 240px; }
+      .lab-counts { margin-left: 0; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top  d-flex justify-content-center align-items-center" style="background: rgba(25, 28, 31, 0.8);">
+
+    <nav class="nav-menu d-none d-lg-block">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="active"><a href="publications.html">Publications & Projects</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="myadventures.html">Adventures</a></li>
+        <li><a href="contact-us.html">Contact</a></li>
+      </ul>
+    </nav><!-- .nav-menu -->
+
+  </header><!-- End Header -->
+
+  <main id="main">
+
+    <section class="lab">
+      <div class="container">
+        <h1>Single-Photon LiDAR Lab Bench</h1>
+        <p>I built this scanning LiDAR at Purdue to record real photon data. It fires short laser pulses at a scene, times individual returning photons, and turns those times into depth and reflectivity.</p>
+        <p class="project-links">
+          <a href="Certificates_HS/SP_LiDAR_setup.pdf" target="_blank" rel="noopener">Project documentation</a>
+          <a href="https://hashan-kavinga.github.io/SPARC/static/pdf/SPARC_WACV2027.pdf" target="_blank" rel="noopener">SPARC paper, WACV 2027 (PDF)</a>
+          <a href="publications.html#projects">All projects</a>
+        </p>
+
+        <h2>The setup</h2>
+        <div class="lab-two">
+          <figure>
+            <div class="lab-photo">
+              <img src="assets/img/lab/bench.jpg" width="1020" height="765" alt="Optical bench with the laser, galvo mirrors, SPAD detector, PicoHarp 300 timing module and a lamp">
+              <span class="lab-pin" style="left:32.7%;top:33%" aria-hidden="true">1</span>
+              <span class="lab-pin" style="left:17%;top:51%" aria-hidden="true">2</span>
+              <span class="lab-pin" style="left:36.5%;top:49.5%" aria-hidden="true">3</span>
+              <span class="lab-pin" style="left:69%;top:54%" aria-hidden="true">4</span>
+              <span class="lab-pin" style="left:95%;top:55%" aria-hidden="true">5</span>
+            </div>
+          </figure>
+          <ol class="lab-parts">
+            <li><span class="lab-pin">1</span><span><strong>Pulsed laser.</strong> NKT Photonics PILAS, 510 nm, up to 40 million pulses per second.</span></li>
+            <li><span class="lab-pin">2</span><span><strong>Galvo mirrors.</strong> Thorlabs GVS012. They steer the beam across the scene, one pixel at a time.</span></li>
+            <li><span class="lab-pin">3</span><span><strong>SPAD detector.</strong> Micro Photon Devices PDM. It responds to a single photon.</span></li>
+            <li><span class="lab-pin">4</span><span><strong>Timing module.</strong> PicoQuant PicoHarp 300. It measures the delay between each laser pulse and the detected photon.</span></li>
+            <li><span class="lab-pin">5</span><span><strong>Lamp.</strong> Its adjustable voltage sets the amount of background light.</span></li>
+          </ol>
+        </div>
+
+        <h2>Scanning a target</h2>
+        <div class="lab-two">
+          <figure>
+            <video src="assets/video/lab-scan.mp4" poster="assets/img/lab/lab-scan-poster.jpg" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="Video of the lab bench scanning a mannequin head"></video>
+            <figcaption>The camera moves from the electronics to the mannequin head, where the green laser spot is scanning.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/lab/bench-target.jpg" width="1020" height="765" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;object-position:50% 12%" alt="View from behind the bench toward the mannequin head target">
+            <figcaption>The view from behind the bench toward the target.</figcaption>
+          </figure>
+        </div>
+
+        <h2>How a pulse becomes a histogram</h2>
+        <p>At each pixel the laser fires many times. Most pulses return no detected photon, so the system repeats the measurement and counts arrival times until a peak appears.</p>
+        <div class="lab-panel">
+          <div class="lab-anim">
+            <canvas id="pulse-canvas" role="img" aria-label="Animation: a laser pulse travels to the target and a photon returns to the detector"></canvas>
+            <canvas id="hist-canvas" role="img" aria-label="Animation: photon arrival times build up into a histogram with a peak at the echo time"></canvas>
+          </div>
+          <p class="lab-status" id="pulse-status"></p>
+          <div class="lab-controls">
+            <button type="button" id="pulse-play">Pause</button>
+            <button type="button" id="pulse-restart">Restart</button>
+            <label>Target distance <input type="range" id="dist" min="0.5" max="3" step="0.1" value="1.5"><output id="dist-out">1.5 m</output></label>
+            <label>Background light <input type="range" id="amb" min="0" max="4" step="0.5" value="1"><output id="amb-out">1.0×</output></label>
+            <span class="lab-counts">Pulses: <span id="n-pulses">0</span> &nbsp; Photons: <span id="n-photons">0</span></span>
+          </div>
+        </div>
+        <p class="mt-2" style="font-size:.87rem;color:#333">This is a simplified simulation, not recorded data. Light is slowed by more than a billion times, and the echo is drawn wider than in the real system.</p>
+
+        <h2>Light crossing a face</h2>
+        <p>This one is recorded data from the bench. Lining up the histograms of every pixel shows the light pulse sweeping over the mannequin: first the nose, then the cheeks and ears, and finally the wall behind.</p>
+        <div class="lab-panel">
+          <div class="lab-trans">
+            <canvas id="trans-canvas" role="img" aria-label="Recorded transient: light sweeping across the mannequin head"></canvas>
+            <canvas id="trans-plot" role="img" aria-label="Brightness over time at three points on the image"></canvas>
+          </div>
+          <div class="lab-controls mt-3">
+            <button type="button" id="trans-play">Pause</button>
+            <label class="lab-trans-slider">Time <input type="range" id="trans-t" min="0" max="89" step="1" value="0"></label>
+            <span>Click the image to compare other points.</span>
+          </div>
+        </div>
+
+        <h2>What the bench recovers</h2>
+        <div class="lab-maps">
+          <figure><img src="assets/img/lab/depth.png" loading="lazy" alt="Depth map of the mannequin head"><figcaption><strong>Depth</strong>, from when the photons arrive. Blue is closer and red is farther.</figcaption></figure>
+          <figure><img src="assets/img/lab/reflectivity.jpg" loading="lazy" alt="Reflectivity image of the mannequin head"><figcaption><strong>Reflectivity</strong>, from how many photons arrive. Brightened for display.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container footer-inner">
+      <p class="footer-name">Hashan Kavinga Weerasooriya</p>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=Oo8KgJsAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
+          <i class="icofont-brand-google"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/hashan-kavinga-weerasooriya-012121166/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="icofont-linkedin"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/jquery.easing/jquery.easing.min.js"></script>
+  <script src="assets/vendor/waypoints/jquery.waypoints.min.js"></script>
+  <script src="assets/vendor/counterup/counterup.min.js"></script>
+  <script src="assets/vendor/owl.carousel/owl.carousel.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/venobox/venobox.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+  <script src="assets/js/sp-lidar-lab.js"></script>
+
+</body>
+
+</html>
