@@ -43,8 +43,12 @@
     #pulse-canvas { height: 290px; }
     #hist-canvas { height: 380px; }
     #bench-3d { display: none; position: relative; height: 380px; overflow: hidden; border-radius: 4px; background: radial-gradient(ellipse at 50% 35%, #39424d, #14171a 78%); }
-    #bench-3d canvas { cursor: grab; touch-action: pan-y; }
-    #bench-3d canvas:active { cursor: grabbing; }
+    #cube-3d { position: relative; height: 440px; overflow: hidden; border-radius: 4px; background: radial-gradient(ellipse at 50% 45%, #1b2026, #0b0d0f 80%); }
+    #cube-3d img { width: 100%; height: 100%; object-fit: contain; }
+    #cube-hist { height: 440px; }
+    #cube-panel.is-static .lab-controls, #cube-panel.is-static #cube-hist { display: none; }
+    #cube-3d canvas, #bench-3d canvas { cursor: grab; touch-action: pan-y; }
+    #cube-3d canvas:active, #bench-3d canvas:active { cursor: grabbing; }
     .lab-labels { position: absolute; inset: 0; pointer-events: none; }
     .lab-labels span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: #fff; background: rgba(20,23,26,.72); padding: 2px 7px; border-radius: 3px; }
     .lab-status { min-height: 1.7em; margin: 10px 0 12px; max-width: none !important; font-weight: 600; }
@@ -58,7 +62,7 @@
     .lab-trans { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; }
     #trans-canvas { aspect-ratio: 208 / 250; cursor: crosshair; }
     #trans-plot { height: 100%; min-height: 260px; }
-    .lab-trans-slider { flex: 1; min-width: 160px; }
+    .lab-trans-slider { flex: 1; min-width: 160px; white-space: nowrap; }
     .lab-controls .lab-trans-slider input { width: 100%; }
     .lab-photo { position: relative; }
     .lab-pin { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; background: #ffb727; color: #191c1f; font: 700 13px/26px "Open Sans", sans-serif; text-align: center; box-shadow: 0 0 0 2px #191c1f; }
@@ -73,6 +77,8 @@
       #trans-canvas { max-width: 300px; margin: auto; }
       #trans-plot { height: 240px; }
       #bench-3d { height: 320px; }
+      #cube-3d { height: 360px; }
+      #cube-hist { height: 220px; }
       #hist-canvas { height: 280px; }
       .lab-labels span { font-size: 9.5px; padding: 1px 4px; }
       .lab-counts { margin-left: 0; }
@@ -159,8 +165,24 @@
         </div>
         <p class="mt-2" style="font-size:.87rem;color:#333">This is a simplified simulation, not recorded data. Light is slowed by more than a billion times, and the echo is drawn wider than in the real system.<span id="no-3d" hidden> Your browser has 3D graphics (WebGL) turned off, so this is the flat version.</span><span id="drag-hint" hidden> Drag the scene to rotate it. The face is shaped from the bench's own recorded data.</span></p>
 
+        <h2>From one pixel to the full image</h2>
+        <p>Repeating the measurement at every pixel builds a 3D data cube: a histogram of arrival times for each point in the image. This cube is made from data recorded on the bench.</p>
+        <div class="lab-panel" id="cube-panel">
+          <div class="lab-anim">
+            <div id="cube-3d" role="img" aria-label="3D data cube of the mannequin head: two image axes and arrival time"><img src="assets/img/lab/cube-still.jpg" alt="" loading="lazy"></div>
+            <canvas id="cube-hist" role="img" aria-label="Histogram of the pixel being scanned"></canvas>
+          </div>
+          <p class="lab-status" id="cube-status"></p>
+          <div class="lab-controls">
+            <button type="button" id="cube-play">Pause</button>
+            <button type="button" id="cube-rescan">Scan again</button>
+            <label class="lab-trans-slider">Time slice <input type="range" id="cube-t" min="0" max="89" step="1" value="0"></label>
+            <span>Drag the cube to rotate it.</span>
+          </div>
+        </div>
+
         <h2>Light crossing a face</h2>
-        <p>This one is recorded data from the bench. Lining up the histograms of every pixel shows the light pulse sweeping over the mannequin: first the nose, then the cheeks and ears, and finally the wall behind.</p>
+        <p>Stepping through the cube in time shows the light pulse sweeping over the mannequin: first the nose, then the cheeks and ears, and finally the wall behind.</p>
         <div class="lab-panel">
           <div class="lab-trans">
             <canvas id="trans-canvas" role="img" aria-label="Recorded transient: light sweeping across the mannequin head"></canvas>
@@ -213,7 +235,7 @@
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <script src="assets/js/sp-lidar-lab.js?v=2"></script>
+  <script src="assets/js/sp-lidar-lab.js?v=3"></script>
 
 </body>
 

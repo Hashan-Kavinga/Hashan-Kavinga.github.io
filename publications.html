@@ -56,6 +56,65 @@
       </div>
     </section>
 
+    <section class="projects" id="projects">
+      <div class="container">
+        <header class="pub-group-head">
+          <h2>Selected Research Projects</h2>
+          <p>Selected work spanning computational imaging, 3D sensing, and experimental system development.</p>
+        </header>
+        <div class="project-grid">
+          <article class="project-card">
+            <img src="assets/img/projects/sp-lidar-lab.jpeg" alt="Single-photon LiDAR laboratory bench with laser, detector, and optical components" loading="lazy">
+            <div class="project-card-body">
+              <p class="project-status">Experimental system</p>
+              <h3>Single-Photon LiDAR Lab-Bench Construction</h3>
+              <p>Built a time-correlated single-photon counting testbed with pulsed illumination, SPAD detection, and precision scanning optics to collect realistic raw data for noise characterization, reconstruction, compression, and machine-learning evaluation.</p>
+              <p class="project-links"><a href="sp-lidar-lab.html">Demo</a></p>
+              <ul class="project-tags" aria-label="Project topics">
+                <li>Optical systems</li><li>SPAD / TCSPC</li><li>Data acquisition</li>
+              </ul>
+            </div>
+          </article>
+          <article class="project-card">
+            <img src="assets/img/projects/sparc.png" alt="SPARC pipeline for RGB-guided acquisition, sparse photon representation, and depth and reflectivity reconstruction" loading="lazy">
+            <div class="project-card-body">
+              <p class="project-status">Research project <span class="pub-badge">WACV 2027</span></p>
+              <h3>SPARC: Scene-Guided Photon Acquisition and Sparse Representation for SP-LiDAR Compression</h3>
+              <p>Designed an acquisition-aware compression framework that uses RGB scene priors to guide photon sampling, sparsifies retained measurements, and jointly reconstructs dense depth and reflectivity. Evaluated on simulated driving scenes, real measurements, and an NVIDIA Jetson AGX Xavier.</p>
+              <p class="project-links"><a href="https://hashan-kavinga.github.io/SPARC/" target="_blank" rel="noopener">Project page</a> <a href="https://hashan-kavinga.github.io/SPARC/static/pdf/SPARC_WACV2027.pdf" target="_blank" rel="noopener">Paper (PDF)</a></p>
+              <ul class="project-tags" aria-label="Project topics">
+                <li>Computational imaging</li><li>3D sensing</li><li>Embedded ML</li>
+              </ul>
+            </div>
+          </article>
+          <article class="project-card">
+            <img src="assets/img/projects/splider.png" alt="Photon-count progression and depth and reflectivity reconstruction results in a low-flux dynamic scene" loading="lazy">
+            <div class="project-card-body">
+              <p class="project-status">Research project <span class="pub-badge">Accepted</span></p>
+              <h3>SPLiDER: Joint Depth and Reflectivity Estimation for Low-Flux Dynamic Scenes</h3>
+              <p>Developed a physics-grounded cross-modal network that processes raw photon timestamp streams to estimate depth and reflectivity in dynamic scenes at fewer than one photon per pixel per frame. It reduced depth error by more than 30% against the strongest baseline across tested regimes.</p>
+              <p class="project-links"><a href="https://stanleychangroup.github.io/SPLiDER/" target="_blank" rel="noopener">Project page</a></p>
+              <ul class="project-tags" aria-label="Project topics">
+                <li>Photon-limited imaging</li><li>Computer vision</li><li>Deep learning</li>
+              </ul>
+            </div>
+          </article>
+          <article class="project-card">
+            <img src="assets/img/projects/coded-sp-lidar.jpg" alt="Coded SP-LiDAR overview: photon histograms coded into index numbers and restored to depth and reflectivity" loading="lazy">
+            <div class="project-card-body">
+              <p class="project-status">Research project <span class="pub-badge">Under review</span></p>
+              <h3>Coded SP-LiDAR: Bit-Efficient Histogram Coding and Guided Latent Recovery</h3>
+              <p>Developed a learned codebook that replaces each 2×2 block of photon histograms with a single 14-bit index, or 3.5 bits per pixel: over 2300× fewer than the full histogram. A latent restoration network then recovers depth and reflectivity from the indices in one step.</p>
+              <p class="project-links"><a href="https://hashan-kavinga.github.io/Coded-SP-LiDAR/" target="_blank" rel="noopener">Project page</a></p>
+              <ul class="project-tags" aria-label="Project topics">
+                <li>Learned compression</li><li>3D sensing</li><li>Generative priors</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="pubs" id="lidar">
       <div class="container">
         <header class="pub-group-head">
@@ -247,65 +306,6 @@
           </div>
         </li>
         </ol>
-      </div>
-    </section>
-
-    <section class="projects" id="projects">
-      <div class="container">
-        <header class="pub-group-head">
-          <h2>Selected Research Projects</h2>
-          <p>Selected work spanning computational imaging, 3D sensing, and experimental system development.</p>
-        </header>
-        <div class="project-grid">
-          <article class="project-card">
-            <img src="assets/img/projects/sparc.png" alt="SPARC pipeline for RGB-guided acquisition, sparse photon representation, and depth and reflectivity reconstruction" loading="lazy">
-            <div class="project-card-body">
-              <p class="project-status">Research project <span class="pub-badge">WACV 2027</span></p>
-              <h3>SPARC: Scene-Guided Photon Acquisition and Sparse Representation for SP-LiDAR Compression</h3>
-              <p>Designed an acquisition-aware compression framework that uses RGB scene priors to guide photon sampling, sparsifies retained measurements, and jointly reconstructs dense depth and reflectivity. Evaluated on simulated driving scenes, real measurements, and an NVIDIA Jetson AGX Xavier.</p>
-              <p class="project-links"><a href="https://hashan-kavinga.github.io/SPARC/" target="_blank" rel="noopener">Project page</a> <a href="https://hashan-kavinga.github.io/SPARC/static/pdf/SPARC_WACV2027.pdf" target="_blank" rel="noopener">Paper (PDF)</a></p>
-              <ul class="project-tags" aria-label="Project topics">
-                <li>Computational imaging</li><li>3D sensing</li><li>Embedded ML</li>
-              </ul>
-            </div>
-          </article>
-          <article class="project-card">
-            <img src="assets/img/projects/splider.png" alt="Photon-count progression and depth and reflectivity reconstruction results in a low-flux dynamic scene" loading="lazy">
-            <div class="project-card-body">
-              <p class="project-status">Research project <span class="pub-badge">Accepted</span></p>
-              <h3>SPLiDER: Joint Depth and Reflectivity Estimation for Low-Flux Dynamic Scenes</h3>
-              <p>Developed a physics-grounded cross-modal network that processes raw photon timestamp streams to estimate depth and reflectivity in dynamic scenes at fewer than one photon per pixel per frame. It reduced depth error by more than 30% against the strongest baseline across tested regimes.</p>
-              <p class="project-links"><a href="https://stanleychangroup.github.io/SPLiDER/" target="_blank" rel="noopener">Project page</a></p>
-              <ul class="project-tags" aria-label="Project topics">
-                <li>Photon-limited imaging</li><li>Computer vision</li><li>Deep learning</li>
-              </ul>
-            </div>
-          </article>
-          <article class="project-card">
-            <img src="assets/img/projects/coded-sp-lidar.jpg" alt="Coded SP-LiDAR overview: photon histograms coded into index numbers and restored to depth and reflectivity" loading="lazy">
-            <div class="project-card-body">
-              <p class="project-status">Research project <span class="pub-badge">Under review</span></p>
-              <h3>Coded SP-LiDAR: Bit-Efficient Histogram Coding and Guided Latent Recovery</h3>
-              <p>Developed a learned codebook that replaces each 2×2 block of photon histograms with a single 14-bit index, or 3.5 bits per pixel: over 2300× fewer than the full histogram. A latent restoration network then recovers depth and reflectivity from the indices in one step.</p>
-              <p class="project-links"><a href="https://hashan-kavinga.github.io/Coded-SP-LiDAR/" target="_blank" rel="noopener">Project page</a></p>
-              <ul class="project-tags" aria-label="Project topics">
-                <li>Learned compression</li><li>3D sensing</li><li>Generative priors</li>
-              </ul>
-            </div>
-          </article>
-          <article class="project-card">
-            <img src="assets/img/projects/sp-lidar-lab.jpeg" alt="Single-photon LiDAR laboratory bench with laser, detector, and optical components" loading="lazy">
-            <div class="project-card-body">
-              <p class="project-status">Experimental system</p>
-              <h3>Single-Photon LiDAR Lab-Bench Construction</h3>
-              <p>Built a time-correlated single-photon counting testbed with pulsed illumination, SPAD detection, and precision scanning optics to collect realistic raw data for noise characterization, reconstruction, compression, and machine-learning evaluation.</p>
-              <p class="project-links"><a href="sp-lidar-lab.html">Demo</a></p>
-              <ul class="project-tags" aria-label="Project topics">
-                <li>Optical systems</li><li>SPAD / TCSPC</li><li>Data acquisition</li>
-              </ul>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
