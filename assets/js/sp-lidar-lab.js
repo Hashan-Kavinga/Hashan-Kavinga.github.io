@@ -230,12 +230,12 @@
 
     // Swap the flat drawing for the 3D scene. If WebGL is missing, the flat drawing stays.
     var host = document.getElementById('bench-3d');
-    import('./sp-lidar-bench3d.js').then(function (m) {
+    import('./sp-lidar-bench3d.js?v=2').then(function (m) {
       return m.createBench(host, { still: reduced, onChange: function () { if (!playing) drawBench(); } });
     }).then(function (b) {
       bench3d = b; bench.style.display = 'none'; host.style.display = 'block';
       document.getElementById('drag-hint').hidden = false; draw();
-    }).catch(function (e) { if (window.console) console.info('3D view unavailable, using the 2D drawing.', e); });
+    }).catch(function (e) { document.getElementById('no-3d').hidden = false; if (window.console) console.info('3D view unavailable, using the 2D drawing.', e); });
   })();
 
   /* ---------- 2. Recorded transient ---------- */
